@@ -107,6 +107,41 @@ class CourseController extends Controller
     }
 
     /**
+     * Search courses.
+     * Admin can search all courses.
+     * Regular users can search only their own courses.
+     */
+    public function search(Request $request)
+    {
+        // Extract the search parameter
+        $search = $request->input('search', '');
+
+        // Get the logged-in user
+        $user = $request->user();
+
+        // Build the course query
+        if ($user->role === 'admin') {
+
+            // Admin can search all courses
+            $query = Course::query();
+
+        } else {
+
+            // Normal users can search only their own courses
+            $query = $user->courses()->getQuery();
+        }
+
+        // Search courses whose name contains the search term
+        $query->where('name', 'like', '%' . $search . '%');
+
+        // Get matching courses
+        $courses = $query->latest()->get();
+
+        // Return matching courses as JSON
+        return response()->json($courses);
+    }
+
+    /**
      * Course validation rules.
      */
     private function rules(): array
