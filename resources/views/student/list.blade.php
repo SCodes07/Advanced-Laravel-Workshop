@@ -1,69 +1,97 @@
-
 <x-layouts.app title="Students">
 
-    <h1>Students</h1>
+    <div class="w-full">
 
-    <a href="{{ route('students.create') }}" class="btn">
-        Create Student
-    </a>
+        {{-- Page Heading --}}
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
 
-    {{-- Student Search --}}
-    <div class="form-group">
-        <label for="student-search">Search Students</label>
+            <div>
+                <h1 class="text-2xl font-bold text-slate-900">
+                    Students
+                </h1>
 
-        <input
-            type="search"
-            id="student-search"
-            placeholder="Search students..."
-        >
-    </div>
+                <p class="text-sm text-slate-500 mt-1">
+                    Manage and view all registered students.
+                </p>
+            </div>
 
-    {{-- Student Table --}}
-    <div class="table-scroll">
+            <a href="{{ route('students.create') }}"
+               class="inline-block text-center bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition">
+                Create Student
+            </a>
 
-        <table>
+        </div>
 
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Phone</th>
-                    <th>Address</th>
-                    <th>Date of Birth</th>
-                    <th>Created</th>
-                    <th>Updated</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
+        {{-- Student Search --}}
+        <div class="mb-6">
 
-            <tbody id="student-table-body">
-                {{-- Students will be loaded using Fetch API --}}
-            </tbody>
+            <label for="student-search"
+                   class="block text-sm font-medium text-slate-700 mb-2">
+                Search Students
+            </label>
 
-        </table>
+            <input
+                type="search"
+                id="student-search"
+                placeholder="Search students..."
+                class="w-full max-w-md border border-slate-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            >
 
-    </div>
+        </div>
 
-    {{-- Student Pagination --}}
-    <div id="student-pagination">
+        {{-- Student Table --}}
+        <div class="overflow-x-auto bg-white rounded-lg border border-slate-200 shadow-sm">
 
-        <button
-            type="button"
-            id="student-previous"
-            disabled
-        >
-            Previous
-        </button>
+            <table class="w-full min-w-[900px] text-left border-collapse">
 
-        <span id="student-page">Page 1</span>
+                <thead class="bg-slate-100">
 
-        <button
-            type="button"
-            id="student-next"
-        >
-            Next
-        </button>
+                    <tr>
+                        <th class="px-4 py-3 border-b border-slate-200 text-sm font-semibold text-slate-700 whitespace-nowrap">ID</th>
+                        <th class="px-4 py-3 border-b border-slate-200 text-sm font-semibold text-slate-700 whitespace-nowrap">Name</th>
+                        <th class="px-4 py-3 border-b border-slate-200 text-sm font-semibold text-slate-700 whitespace-nowrap">Email</th>
+                        <th class="px-4 py-3 border-b border-slate-200 text-sm font-semibold text-slate-700 whitespace-nowrap">Phone</th>
+                        <th class="px-4 py-3 border-b border-slate-200 text-sm font-semibold text-slate-700 whitespace-nowrap">Address</th>
+                        <th class="px-4 py-3 border-b border-slate-200 text-sm font-semibold text-slate-700 whitespace-nowrap">Date of Birth</th>
+                        <th class="px-4 py-3 border-b border-slate-200 text-sm font-semibold text-slate-700 whitespace-nowrap">Created</th>
+                        <th class="px-4 py-3 border-b border-slate-200 text-sm font-semibold text-slate-700 whitespace-nowrap">Updated</th>
+                        <th class="px-4 py-3 border-b border-slate-200 text-sm font-semibold text-slate-700 whitespace-nowrap">Actions</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="student-table-body">
+                    {{-- Students will be loaded using Fetch API --}}
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {{-- Student Pagination --}}
+        <div id="student-pagination"
+             class="flex flex-wrap items-center justify-center gap-4 mt-6">
+
+            <button
+                type="button"
+                id="student-previous"
+                disabled
+                class="bg-slate-100 text-slate-700 px-4 py-2 rounded-md hover:bg-slate-200 transition disabled:opacity-50 disabled:cursor-not-allowed">
+                Previous
+            </button>
+
+            <span id="student-page" class="text-slate-700 font-medium">
+                Page 1
+            </span>
+
+            <button
+                type="button"
+                id="student-next"
+                class="bg-slate-100 text-slate-700 px-4 py-2 rounded-md hover:bg-slate-200 transition disabled:opacity-50 disabled:cursor-not-allowed">
+                Next
+            </button>
+
+        </div>
 
     </div>
 
@@ -186,7 +214,7 @@
 
                 tableBody.innerHTML = `
                     <tr>
-                        <td colspan="9">
+                        <td colspan="9" class="px-4 py-4 text-center text-red-600">
                             Unable to load students. Please try again.
                         </td>
                     </tr>
@@ -204,7 +232,9 @@
 
                 studentTableRows = `
                     <tr>
-                        <td colspan="9">No students found.</td>
+                        <td colspan="9" class="px-4 py-4 text-center text-slate-500">
+                            No students found.
+                        </td>
                     </tr>
                 `;
 
@@ -214,50 +244,61 @@
             data.students.forEach(student => {
 
                 studentTableRows += `
-                    <tr>
-                        <td>${escapeHTML(student.id)}</td>
-                        <td>${escapeHTML(student.name)}</td>
-                        <td>${escapeHTML(student.email)}</td>
-                        <td>${escapeHTML(student.phone)}</td>
-                        <td>${escapeHTML(student.address || '—')}</td>
-                        <td>${escapeHTML(formatStudentDate(student.date_of_birth))}</td>
-                        <td>${escapeHTML(formatStudentDate(student.created_at))}</td>
-                        <td>${escapeHTML(formatStudentDate(student.updated_at))}</td>
+                    <tr class="hover:bg-slate-50 transition">
 
-                        <td>
-                            <a href="/students/${encodeURIComponent(student.id)}">
-                                View
-                            </a>
+                        <td class="px-4 py-3 border-b border-slate-200 text-sm text-slate-700 whitespace-nowrap">${escapeHTML(student.id)}</td>
+                        <td class="px-4 py-3 border-b border-slate-200 text-sm text-slate-700 whitespace-nowrap">${escapeHTML(student.name)}</td>
+                        <td class="px-4 py-3 border-b border-slate-200 text-sm text-slate-700">${escapeHTML(student.email)}</td>
+                        <td class="px-4 py-3 border-b border-slate-200 text-sm text-slate-700 whitespace-nowrap">${escapeHTML(student.phone)}</td>
+                        <td class="px-4 py-3 border-b border-slate-200 text-sm text-slate-700">${escapeHTML(student.address || '—')}</td>
+                        <td class="px-4 py-3 border-b border-slate-200 text-sm text-slate-700 whitespace-nowrap">${escapeHTML(formatStudentDate(student.date_of_birth))}</td>
+                        <td class="px-4 py-3 border-b border-slate-200 text-sm text-slate-700 whitespace-nowrap">${escapeHTML(formatStudentDate(student.created_at))}</td>
+                        <td class="px-4 py-3 border-b border-slate-200 text-sm text-slate-700 whitespace-nowrap">${escapeHTML(formatStudentDate(student.updated_at))}</td>
 
-                            <a href="/students/${encodeURIComponent(student.id)}/edit">
-                                Edit
-                            </a>
+                        <td class="px-4 py-3 border-b border-slate-200">
 
-                            <form
-                                action="/students/${encodeURIComponent(student.id)}"
-                                method="POST"
-                                style="display: inline;"
-                            >
-                                <input
-                                    type="hidden"
-                                    name="_token"
-                                    value="${escapeHTML(document.querySelector('meta[name=csrf-token]')?.content || '')}"
+                            <div class="flex items-center gap-3 whitespace-nowrap">
+
+                                <a href="/students/${encodeURIComponent(student.id)}"
+                                   class="text-blue-600 hover:text-blue-800 hover:underline">
+                                    View
+                                </a>
+
+                                <a href="/students/${encodeURIComponent(student.id)}/edit"
+                                   class="text-blue-600 hover:text-blue-800 hover:underline">
+                                    Edit
+                                </a>
+
+                                <form
+                                    action="/students/${encodeURIComponent(student.id)}"
+                                    method="POST"
                                 >
+                                    <input
+                                        type="hidden"
+                                        name="_token"
+                                        value="${escapeHTML(document.querySelector('meta[name=csrf-token]')?.content || '')}"
+                                    >
 
-                                <input
-                                    type="hidden"
-                                    name="_method"
-                                    value="DELETE"
-                                >
+                                    <input
+                                        type="hidden"
+                                        name="_method"
+                                        value="DELETE"
+                                    >
 
-                                <button
-                                    type="submit"
-                                    onclick="return confirm('Are you sure you want to delete this student?')"
-                                >
-                                    Delete
-                                </button>
-                            </form>
+                                    <button
+                                        type="submit"
+                                        onclick="return confirm('Are you sure you want to delete this student?')"
+                                        class="bg-red-600 text-white px-3 py-1 rounded-md hover:bg-red-700 transition"
+                                    >
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </div>
+
                         </td>
+
                     </tr>
                 `;
 

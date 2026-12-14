@@ -1,77 +1,148 @@
-
 <x-layouts.app title="Courses">
 
-    <h1>Courses</h1>
+    <div class="w-full">
 
-    <a href="{{ route('courses.create') }}" class="btn">
-        Create Course
-    </a>
+        {{-- Page Heading --}}
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
 
-    {{-- Course Search --}}
-    <div class="form-group">
-        <label for="course-search">Search Courses</label>
+            <div>
+                <h1 class="text-2xl font-bold text-slate-900">
+                    Courses
+                </h1>
 
-        <input
-            type="search"
-            id="course-search"
-            placeholder="Search by course name..."
-        >
+                <p class="text-sm text-slate-500 mt-1">
+                    Manage and view all available courses.
+                </p>
+            </div>
+
+            <a href="{{ route('courses.create') }}"
+               class="inline-block text-center bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition">
+                Create Course
+            </a>
+
+        </div>
+
+        {{-- Course Search --}}
+        <div class="mb-6">
+
+            <label for="course-search"
+                   class="block text-sm font-medium text-slate-700 mb-2">
+                Search Courses
+            </label>
+
+            <input
+                type="search"
+                id="course-search"
+                placeholder="Search by course name..."
+                class="w-full max-w-md border border-slate-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            >
+
+        </div>
+
+        {{-- Courses Table --}}
+        <div class="overflow-x-auto bg-white rounded-lg border border-slate-200 shadow-sm">
+
+            <table class="w-full min-w-[700px] text-left border-collapse">
+
+                <thead class="bg-slate-100">
+
+                    <tr>
+                        <th class="px-4 py-3 border-b border-slate-200 text-sm font-semibold text-slate-700 whitespace-nowrap">ID</th>
+                        <th class="px-4 py-3 border-b border-slate-200 text-sm font-semibold text-slate-700 whitespace-nowrap">Name</th>
+                        <th class="px-4 py-3 border-b border-slate-200 text-sm font-semibold text-slate-700 whitespace-nowrap">Duration</th>
+                        <th class="px-4 py-3 border-b border-slate-200 text-sm font-semibold text-slate-700 whitespace-nowrap">Fee</th>
+                        <th class="px-4 py-3 border-b border-slate-200 text-sm font-semibold text-slate-700 whitespace-nowrap">Difficulty</th>
+                        <th class="px-4 py-3 border-b border-slate-200 text-sm font-semibold text-slate-700 whitespace-nowrap">Active</th>
+                        <th class="px-4 py-3 border-b border-slate-200 text-sm font-semibold text-slate-700 whitespace-nowrap">Actions</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="course-results">
+
+                    @forelse($courses as $course)
+
+                        <tr class="hover:bg-slate-50 transition">
+
+                            <td class="px-4 py-3 border-b border-slate-200 text-sm text-slate-700 whitespace-nowrap">
+                                {{ $course->id }}
+                            </td>
+
+                            <td class="px-4 py-3 border-b border-slate-200 text-sm text-slate-700">
+                                {{ $course->name }}
+                            </td>
+
+                            <td class="px-4 py-3 border-b border-slate-200 text-sm text-slate-700 whitespace-nowrap">
+                                {{ $course->duration }} weeks
+                            </td>
+
+                            <td class="px-4 py-3 border-b border-slate-200 text-sm text-slate-700 whitespace-nowrap">
+                                Rs. {{ number_format($course->fee, 2) }}
+                            </td>
+
+                            <td class="px-4 py-3 border-b border-slate-200 text-sm text-slate-700 whitespace-nowrap">
+                                {{ $course->difficulty }}
+                            </td>
+
+                            <td class="px-4 py-3 border-b border-slate-200 text-sm whitespace-nowrap">
+
+                                @if($course->is_active)
+                                    <span class="inline-block bg-green-100 text-green-700 px-2 py-1 rounded-full text-xs font-medium">
+                                        Yes
+                                    </span>
+                                @else
+                                    <span class="inline-block bg-red-100 text-red-700 px-2 py-1 rounded-full text-xs font-medium">
+                                        No
+                                    </span>
+                                @endif
+
+                            </td>
+
+                            <td class="px-4 py-3 border-b border-slate-200">
+
+                                <div class="flex items-center gap-3 whitespace-nowrap">
+
+                                    <a href="{{ route('courses.show', $course) }}"
+                                       class="text-blue-600 hover:text-blue-800 hover:underline">
+                                        View
+                                    </a>
+
+                                    <a href="{{ route('courses.edit', $course) }}"
+                                       class="text-blue-600 hover:text-blue-800 hover:underline">
+                                        Edit
+                                    </a>
+
+                                    <x-delete-form
+                                        :action="route('courses.destroy', $course)"
+                                    />
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    @empty
+
+                        <tr>
+                            <td colspan="7" class="px-4 py-4 text-center text-slate-500">
+                                No courses found.
+                            </td>
+                        </tr>
+
+                    @endforelse
+
+                </tbody>
+
+            </table>
+
+        </div>
+
     </div>
-
-    {{-- Courses Table --}}
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Duration</th>
-                <th>Fee</th>
-                <th>Difficulty</th>
-                <th>Active</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-
-        <tbody id="course-results">
-
-            @forelse($courses as $course)
-
-                <tr>
-                    <td>{{ $course->id }}</td>
-                    <td>{{ $course->name }}</td>
-                    <td>{{ $course->duration }} weeks</td>
-                    <td>{{ number_format($course->fee, 2) }}</td>
-                    <td>{{ $course->difficulty }}</td>
-                    <td>{{ $course->is_active ? 'Yes' : 'No' }}</td>
-
-                    <td>
-                        <a href="{{ route('courses.show', $course) }}">
-                            View
-                        </a>
-
-                        <a href="{{ route('courses.edit', $course) }}">
-                            Edit
-                        </a>
-
-                        <x-delete-form
-                            :action="route('courses.destroy', $course)"
-                        />
-                    </td>
-                </tr>
-
-            @empty
-
-                <tr>
-                    <td colspan="7">No courses found.</td>
-                </tr>
-
-            @endforelse
-
-        </tbody>
-    </table>
 
     {{-- Course Search JavaScript --}}
     <script>
+
         // Get search input and table body
         const searchInput = document.querySelector('#course-search');
         const courseResults = document.querySelector('#course-results');
@@ -81,6 +152,7 @@
 
         // AbortController variable
         let controller = null;
+
 
         /**
          * Search courses using Fetch API
@@ -130,7 +202,9 @@
 
                     courseResults.innerHTML = `
                         <tr>
-                            <td colspan="7">No courses found.</td>
+                            <td colspan="7" class="px-4 py-4 text-center text-slate-500">
+                                No courses found.
+                            </td>
                         </tr>
                     `;
 
@@ -155,13 +229,14 @@
                 // Display error message
                 courseResults.innerHTML = `
                     <tr>
-                        <td colspan="7">
+                        <td colspan="7" class="px-4 py-4 text-center text-red-600">
                             Something went wrong. Please try again.
                         </td>
                     </tr>
                 `;
             }
         }
+
 
         /**
          * Build HTML table row
@@ -174,56 +249,86 @@
                 ?.getAttribute('content') ?? '';
 
             return `
-                <tr>
-                    <td>${course.id}</td>
+                <tr class="hover:bg-slate-50 transition">
 
-                    <td>${escapeHTML(course.name)}</td>
-
-                    <td>${course.duration} weeks</td>
-
-                    <td>Rs. ${Number(course.fee).toFixed(2)}</td>
-
-                    <td>${escapeHTML(course.difficulty)}</td>
-
-                    <td>${course.is_active ? 'Yes' : 'No'}</td>
-
-                    <td>
-                        <a href="/courses/${course.id}">
-                            View
-                        </a>
-
-                        <a href="/courses/${course.id}/edit">
-                            Edit
-                        </a>
-
-                        <form
-                            action="/courses/${course.id}"
-                            method="POST"
-                            class="inline-form"
-                            onsubmit="return confirm('Are you sure you want to delete this record?')"
-                        >
-
-                            <input
-                                type="hidden"
-                                name="_token"
-                                value="${csrfToken}"
-                            >
-
-                            <input
-                                type="hidden"
-                                name="_method"
-                                value="DELETE"
-                            >
-
-                            <button type="submit" class="btn">
-                                Delete
-                            </button>
-
-                        </form>
+                    <td class="px-4 py-3 border-b border-slate-200 text-sm text-slate-700 whitespace-nowrap">
+                        ${escapeHTML(course.id)}
                     </td>
+
+                    <td class="px-4 py-3 border-b border-slate-200 text-sm text-slate-700">
+                        ${escapeHTML(course.name)}
+                    </td>
+
+                    <td class="px-4 py-3 border-b border-slate-200 text-sm text-slate-700 whitespace-nowrap">
+                        ${escapeHTML(course.duration)} weeks
+                    </td>
+
+                    <td class="px-4 py-3 border-b border-slate-200 text-sm text-slate-700 whitespace-nowrap">
+                        Rs. ${Number(course.fee).toFixed(2)}
+                    </td>
+
+                    <td class="px-4 py-3 border-b border-slate-200 text-sm text-slate-700 whitespace-nowrap">
+                        ${escapeHTML(course.difficulty)}
+                    </td>
+
+                    <td class="px-4 py-3 border-b border-slate-200 text-sm whitespace-nowrap">
+
+                        ${course.is_active
+                            ? '<span class="inline-block bg-green-100 text-green-700 px-2 py-1 rounded-full text-xs font-medium">Yes</span>'
+                            : '<span class="inline-block bg-red-100 text-red-700 px-2 py-1 rounded-full text-xs font-medium">No</span>'
+                        }
+
+                    </td>
+
+                    <td class="px-4 py-3 border-b border-slate-200">
+
+                        <div class="flex items-center gap-3 whitespace-nowrap">
+
+                            <a href="/courses/${encodeURIComponent(course.id)}"
+                               class="text-blue-600 hover:text-blue-800 hover:underline">
+                                View
+                            </a>
+
+                            <a href="/courses/${encodeURIComponent(course.id)}/edit"
+                               class="text-blue-600 hover:text-blue-800 hover:underline">
+                                Edit
+                            </a>
+
+                            <form
+                                action="/courses/${encodeURIComponent(course.id)}"
+                                method="POST"
+                                onsubmit="return confirm('Are you sure you want to delete this record?')"
+                            >
+
+                                <input
+                                    type="hidden"
+                                    name="_token"
+                                    value="${escapeHTML(csrfToken)}"
+                                >
+
+                                <input
+                                    type="hidden"
+                                    name="_method"
+                                    value="DELETE"
+                                >
+
+                                <button
+                                    type="submit"
+                                    class="bg-red-600 text-white px-3 py-1 rounded-md hover:bg-red-700 transition"
+                                >
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </td>
+
                 </tr>
             `;
         }
+
 
         /**
          * Escape HTML characters
@@ -242,6 +347,7 @@
 
             });
         }
+
 
         /**
          * Debounced search event
