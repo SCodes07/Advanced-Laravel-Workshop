@@ -17,7 +17,7 @@
 
             <a href="{{ route('courses.create') }}"
                class="inline-block text-center bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition">
-                Create Course
+                Add Course
             </a>
 
         </div>
